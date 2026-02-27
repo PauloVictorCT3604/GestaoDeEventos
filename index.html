@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cadastro de Participantes</title>
+  <link rel="stylesheet" href="style.css" />
+  <noscript>
+    <style>
+      .js-only { display: none !important; }
+      .no-js-msg { display: block !important; }
+    </style>
+  </noscript>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <h1>🎟️ Gestão de Evento</h1>
+      <p id="relogio" class="relogio" aria-live="polite"></p>
+    </div>
+  </header>
+
+  <div class="no-js-msg" style="display:none;" role="alert">
+    <p>⚠️ JavaScript está desativado. O formulário abaixo funcionará normalmente, mas sem os recursos dinâmicos.</p>
+  </div>
+
+  <main>
+
+    <section class="card" aria-labelledby="form-titulo">
+      <h2 id="form-titulo">Cadastrar Participante</h2>
+
+      <form id="form-cadastro" action="#" method="post" novalidate>
+
+        <div class="campo">
+          <label for="nome">Nome completo <span aria-hidden="true">*</span></label>
+          <input type="text" id="nome" name="nome" placeholder="Ex: Maria Silva" required aria-required="true" autocomplete="name" />
+          <span class="erro" id="erro-nome" role="alert"></span>
+        </div>
+
+        <div class="campo">
+          <label for="email">E-mail <span aria-hidden="true">*</span></label>
+          <input type="email" id="email" name="email" placeholder="Ex: maria@email.com" required aria-required="true" autocomplete="email" />
+          <span class="erro" id="erro-email" role="alert"></span>
+        </div>
+
+        <div class="campo campo-check">
+          <input type="checkbox" id="presenca" name="presenca" />
+          <label for="presenca">Presença confirmada</label>
+        </div>
+
+        <div class="campo">
+          <label for="ingresso">Tipo de ingresso <span aria-hidden="true">*</span></label>
+          <select id="ingresso" name="ingresso" required aria-required="true">
+            <option value="">Selecione...</option>
+            <option value="Padrão">Padrão</option>
+            <option value="VIP">VIP</option>
+            <option value="Convidado">Convidado</option>
+          </select>
+          <span class="erro" id="erro-ingresso" role="alert"></span>
+        </div>
+
+        <div class="campo campo-check">
+          <input type="checkbox" id="novidades" name="novidades" />
+          <label for="novidades">Deseja receber novidades do evento?</label>
+        </div>
+
+        <div class="campo js-only" id="bloco-assuntos" aria-live="polite">
+          <fieldset>
+            <legend>Qual assunto te interessa?</legend>
+            <div class="campo-check">
+              <input type="checkbox" id="a1" name="assuntos" value="Programação" />
+              <label for="a1">Programação</label>
+            </div>
+            <div class="campo-check">
+              <input type="checkbox" id="a2" name="assuntos" value="Design" />
+              <label for="a2">Design</label>
+            </div>
+            <div class="campo-check">
+              <input type="checkbox" id="a3" name="assuntos" value="Negócios" />
+              <label for="a3">Negócios</label>
+            </div>
+            <div class="campo-check">
+              <input type="checkbox" id="a4" name="assuntos" value="IA" />
+              <label for="a4">Inteligência Artificial</label>
+            </div>
+          </fieldset>
+        </div>
+
+        <button type="submit" class="btn-principal">Cadastrar Participante</button>
+      </form>
+    </section>
+
+    <section class="card" aria-labelledby="lista-titulo">
+      <h2 id="lista-titulo">Participantes Cadastrados</h2>
+      <p id="lista-vazia" class="aviso-vazio">Nenhum participante cadastrado ainda.</p>
+      <ul id="lista-participantes" aria-label="Lista de participantes"></ul>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Programação Web II &mdash; Instituto Federal do Ceará</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
